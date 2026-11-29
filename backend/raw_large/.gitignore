@@ -1,0 +1,4 @@
+# Put multi-GB teammate exports here (not committed)
+*.jsonl
+*.csv
+!.gitkeep
