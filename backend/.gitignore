@@ -11,3 +11,8 @@ inputs/*
 outputs/*
 !outputs/.gitkeep
 .DS_Store
+
+raw_large/*
+!raw_large/.gitkeep
+!raw_large/README.md
+!raw_large/.gitignore
