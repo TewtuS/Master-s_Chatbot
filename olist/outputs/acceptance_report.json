@@ -1,0 +1,66 @@
+{
+  "dataset": "olist_brazilian_ecommerce",
+  "generated_at_utc": "2026-11-29T10:47:29.279499+00:00",
+  "counts": {
+    "reviews_joined": 98465,
+    "with_text": 41925,
+    "empty_text": 56540,
+    "products": 31709,
+    "image_rows": 0
+  },
+  "sales": {
+    "definition": "order_revenue = sum of item prices on the reviewed order; units_sold = item count",
+    "revenue_mean": 137.38,
+    "revenue_median": 86.58,
+    "units_mean": 1.141
+  },
+  "sentiment_vs_outcomes": {
+    "method": "portuguese_lexicon_v1",
+    "positive_vs_rating_corr": 0.619,
+    "positive_vs_order_revenue_corr": -0.042,
+    "positive_vs_units_corr": -0.125,
+    "mean_by_star": [
+      {
+        "rating": 1,
+        "sentiment_positive": 0.263,
+        "order_revenue": 171.778,
+        "units_sold": 1.333
+      },
+      {
+        "rating": 2,
+        "sentiment_positive": 0.299,
+        "order_revenue": 153.051,
+        "units_sold": 1.304
+      },
+      {
+        "rating": 3,
+        "sentiment_positive": 0.359,
+        "order_revenue": 136.135,
+        "units_sold": 1.215
+      },
+      {
+        "rating": 4,
+        "sentiment_positive": 0.471,
+        "order_revenue": 136.448,
+        "units_sold": 1.127
+      },
+      {
+        "rating": 5,
+        "sentiment_positive": 0.546,
+        "order_revenue": 141.084,
+        "units_sold": 1.108
+      }
+    ]
+  },
+  "splits": {
+    "train": 68703,
+    "test": 14961,
+    "validation": 14801
+  },
+  "notes": [
+    "Real Olist orders and reviews. No customer images exist, so Person 3 output is empty.",
+    "helpful_vote does not exist in Olist; order_revenue is the sales outcome.",
+    "Sentiment is a Portuguese word list, not the previous RoBERTa model.",
+    "This does not join to the Amazon fashion review_ids."
+  ]
+}
