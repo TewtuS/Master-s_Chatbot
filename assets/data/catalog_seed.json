@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-04",
+  "coverage_note": "Source-reviewed pilot facts only. Missing requirements, tuition, scholarships and deadlines remain unverified; consult the official source.",
+  "programs": [
+    {
+      "id": "edinburgh-computer-science-msc",
+      "school_id": "edinburgh",
+      "name": "Computer Science",
+      "degree": "MSc",
+      "subject": "Computer Science",
+      "intake": "2027\u201328 academic year",
+      "applicant_scope": "Consult country-specific qualification equivalencies and the program\u2019s full requirements.",
+      "summary": "A taught postgraduate program in computer science. This pilot covers program identity and source scope; fees and deadlines still need review.",
+      "status": "published",
+      "last_reviewed_at": "2026-12-04",
+      "review_note": "Initial source review: only the listed facts were checked against the linked official page. This is not a complete admissions assessment.",
+      "sources": [
+        {
+          "id": "official",
+          "title": "Computer Science \u2014 official university page",
+          "url": "https://study.ed.ac.uk/programmes/postgraduate-taught/110-computer-science",
+          "checked_at": "2026-12-04"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Study type",
+          "value": "Postgraduate taught.",
+          "scope": "Program overview",
+          "source_id": "official"
+        },
+        {
+          "label": "Requirement year",
+          "value": "The page identifies its entry requirements as applying to 2027\u201328.",
+          "scope": "2027\u201328; recheck before using for another intake",
+          "source_id": "official"
+        }
+      ]
+    },
+    {
+      "id": "edinburgh-artificial-intelligence-msc",
+      "school_id": "edinburgh",
+      "name": "Artificial Intelligence",
+      "degree": "MSc",
+      "subject": "Artificial Intelligence",
+      "intake": "Confirm intended intake on the official page",
+      "applicant_scope": "Degree equivalency and all additional subject requirements need individual review.",
+      "summary": "A taught postgraduate program covering artificial intelligence. Academic eligibility is broader than a computer science degree alone.",
+      "status": "published",
+      "last_reviewed_at": "2026-12-04",
+      "review_note": "Initial source review: only the listed facts were checked against the linked official page. This is not a complete admissions assessment.",
+      "sources": [
+        {
+          "id": "official",
+          "title": "Artificial Intelligence \u2014 official university page",
+          "url": "https://study.ed.ac.uk/programmes/postgraduate-taught/107-artificial-intelligence",
+          "checked_at": "2026-12-04"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Academic background",
+          "value": "A UK 2:1 honours degree or international equivalent in one of the listed relevant disciplines.",
+          "scope": "Relevant disciplines are listed on the official page; further requirements may apply",
+          "source_id": "official"
+        },
+        {
+          "label": "Selection",
+          "value": "Entry is competitive.",
+          "scope": "Meeting minimum requirements does not establish likelihood of admission",
+          "source_id": "official"
+        }
+      ]
+    },
+    {
+      "id": "delft-computer-science-msc",
+      "school_id": "tu-delft",
+      "name": "Computer Science",
+      "degree": "MSc",
+      "subject": "Computer Science",
+      "intake": "Confirm intended intake on the official page",
+      "applicant_scope": "The academic-background page links separate Dutch, EU/EFTA, and non-EU/EFTA application routes.",
+      "summary": "An engineering-oriented computer science master\u2019s program. Check the application route matching your previous education and applicant category.",
+      "status": "published",
+      "last_reviewed_at": "2026-12-04",
+      "review_note": "Initial source review: only the listed facts were checked against the linked official page. This is not a complete admissions assessment.",
+      "sources": [
+        {
+          "id": "official",
+          "title": "Computer Science \u2014 official university page",
+          "url": "https://www.tudelft.nl/onderwijs/opleidingen/masters/cs/msc-computer-science/admission-and-application/",
+          "checked_at": "2026-12-04"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Academic background",
+          "value": "Computer science engineering bachelor\u2019s degree or a closely related field, with strong results in key subjects.",
+          "scope": "Academic-background page; applicant-specific routes add requirements",
+          "source_id": "official"
+        },
+        {
+          "label": "Subject preparation",
+          "value": "The page specifies 120 EC of CS-related study and a CGPA of at least 75%, with credit requirements across six named subject areas.",
+          "scope": "Use the complete subject breakdown and applicant-specific route; do not convert foreign credits automatically",
+          "source_id": "official"
+        },
+        {
+          "label": "Research preparation",
+          "value": "A minimum of 15 EC is specified for an independent research project.",
+          "scope": "Part of the academic-background subject breakdown",
+          "source_id": "official"
+        }
+      ]
+    },
+    {
+      "id": "delft-dsait-msc",
+      "school_id": "tu-delft",
+      "name": "Data Science and Artificial Intelligence Technology",
+      "degree": "MSc",
+      "subject": "Artificial Intelligence",
+      "intake": "September; confirm application year and deadline",
+      "applicant_scope": "Overview facts only. Academic and language requirements have not yet been reviewed in this record.",
+      "summary": "A program focused on engineering intelligent software systems, AI and data science.",
+      "status": "published",
+      "last_reviewed_at": "2026-12-04",
+      "review_note": "Initial source review: only the listed facts were checked against the linked official page. This is not a complete admissions assessment.",
+      "sources": [
+        {
+          "id": "official",
+          "title": "Data Science and Artificial Intelligence Technology \u2014 official university page",
+          "url": "https://www.tudelft.nl/en/education/programmes/masters/dsait/msc-data-science-and-artificial-intelligence-technology",
+          "checked_at": "2026-12-04"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Duration and credits",
+          "value": "24 months; 120 EC.",
+          "scope": "Program overview",
+          "source_id": "official"
+        },
+        {
+          "label": "Study mode",
+          "value": "Full-time; taught in English.",
+          "scope": "Program overview",
+          "source_id": "official"
+        },
+        {
+          "label": "Start period",
+          "value": "September.",
+          "scope": "Annual start period; this is not an application deadline",
+          "source_id": "official"
+        }
+      ]
+    },
+    {
+      "id": "ubc-computer-science-msc",
+      "school_id": "ubc-vancouver",
+      "name": "Computer Science",
+      "degree": "MSc",
+      "subject": "Computer Science",
+      "intake": "September 2027 / January 2028 as listed on the source page",
+      "applicant_scope": "UBC Vancouver. Country-specific minimums and department requirements both apply.",
+      "summary": "A graduate computer science program with research-oriented study options. Program-specific requirements may exceed university-wide minimums.",
+      "status": "published",
+      "last_reviewed_at": "2026-12-04",
+      "review_note": "Initial source review: only the listed facts were checked against the linked official page. This is not a complete admissions assessment.",
+      "sources": [
+        {
+          "id": "official",
+          "title": "Computer Science \u2014 official university page",
+          "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-science-computer-science",
+          "checked_at": "2026-12-04"
+        }
+      ],
+      "facts": [
+        {
+          "label": "References",
+          "value": "Three references are required.",
+          "scope": "Program application requirements",
+          "source_id": "official"
+        },
+        {
+          "label": "GRE",
+          "value": "Not required.",
+          "scope": "This program; do not generalize to other UBC programs",
+          "source_id": "official"
+        },
+        {
+          "label": "Supervisor contact",
+          "value": "Indicate potential faculty interests in the application; prior faculty contact is not necessary.",
+          "scope": "Instructions for this program",
+          "source_id": "official"
+        },
+        {
+          "label": "Selection",
+          "value": "Meeting the minimum academic requirements does not guarantee admission.",
+          "scope": "Competitive admission; no acceptance probability is inferred",
+          "source_id": "official"
+        }
+      ]
+    },
+    {
+      "id": "ubc-data-science-mds",
+      "school_id": "ubc-vancouver",
+      "name": "Data Science",
+      "degree": "MDS",
+      "subject": "Data Science",
+      "intake": "Confirm intake and deadlines on the program website",
+      "applicant_scope": "UBC Vancouver. Other campuses and computational linguistics have separate offerings.",
+      "summary": "An intensive professional master\u2019s focused on practical data science, ending in a capstone project.",
+      "status": "published",
+      "last_reviewed_at": "2026-12-04",
+      "review_note": "Initial source review: only the listed facts were checked against the linked official page. This is not a complete admissions assessment.",
+      "sources": [
+        {
+          "id": "official",
+          "title": "Data Science \u2014 official university page",
+          "url": "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/master-of-data-science",
+          "checked_at": "2026-12-04"
+        }
+      ],
+      "facts": [
+        {
+          "label": "Duration",
+          "value": "10 months.",
+          "scope": "Vancouver professional MDS overview",
+          "source_id": "official"
+        },
+        {
+          "label": "Study mode",
+          "value": "In person at UBC Vancouver.",
+          "scope": "Program location",
+          "source_id": "official"
+        },
+        {
+          "label": "Application route",
+          "value": "The program has a separate application process; use its program website.",
+          "scope": "Not administered by the Faculty of Graduate and Postdoctoral Studies",
+          "source_id": "official"
+        }
+      ]
+    }
+  ]
+}

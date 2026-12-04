@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
+import 'program_catalog.dart';
 
 void main() => runApp(const MastersGuide());
 
@@ -10,6 +12,12 @@ class School {
   final String name, city, country, initials, description;
   final List<String> subjects;
   final Color color;
+  String get id => const {
+        'University of Edinburgh': 'edinburgh',
+        'Delft University of Technology': 'tu-delft',
+        'University of Melbourne': 'melbourne',
+        'University of British Columbia': 'ubc-vancouver',
+      }[name]!;
   const School(this.name, this.city, this.country, this.initials,
       this.description, this.subjects, this.color);
 }
@@ -102,8 +110,12 @@ class _ExplorerState extends State<Explorer> {
                   const Text('Your master’s journey starts here',
                       style: TextStyle(color: Colors.black54)),
                 const SizedBox(width: 20),
+                IconButton(
+                    tooltip: 'Program review desk',
+                    icon: const Icon(Icons.edit_note),
+                    onPressed: () => launchUrl(Uri.base.resolve('/admin/'))),
                 const Chip(
-                    label: Text('DEMO'),
+                    label: Text('PILOT'),
                     side: BorderSide.none,
                     backgroundColor: cream),
               ])),
@@ -190,7 +202,7 @@ class _ExplorerState extends State<Explorer> {
                       ]),
                       const SizedBox(height: 8),
                       const Text(
-                          'A small selection to get your search started. All content is illustrative.',
+                          'Explore the schools below. Reviewed programs are available for Edinburgh, TU Delft and UBC.',
                           style: TextStyle(color: Colors.black54)),
                       const SizedBox(height: 22),
                       LayoutBuilder(builder: (context, c) {
@@ -309,18 +321,7 @@ class _ExplorerState extends State<Explorer> {
                   style: const TextStyle(
                       fontSize: 16, height: 1.7, color: Colors.black54)),
               const SizedBox(height: 28),
-              const Text('Fields to explore',
-                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
-              const SizedBox(height: 14),
-              Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: s.subjects
-                      .map((v) => Chip(
-                          label: Text(v),
-                          backgroundColor: Colors.white,
-                          side: BorderSide.none))
-                      .toList()),
+              ProgramCatalogPanel(key: ValueKey(s.id), schoolId: s.id),
               const SizedBox(height: 28),
               const Text('Make an informed next step',
                   style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
@@ -332,9 +333,9 @@ class _ExplorerState extends State<Explorer> {
               const ListTile(
                   contentPadding: EdgeInsets.zero,
                   leading: Icon(Icons.info_outline, color: green),
-                  title: Text('Illustrative school profiles'),
+                  title: Text('Source-reviewed program pilot'),
                   subtitle: Text(
-                      'Program availability, fees, deadlines, and admission requirements must be verified with the university.')),
+                      'School descriptions are illustrative. Program facts show their official sources and review dates; confirm full eligibility with the university.')),
             ]));
         final chat = ChatPanel(key: ValueKey(s.name), school: s);
         if (c.maxWidth < 800) {

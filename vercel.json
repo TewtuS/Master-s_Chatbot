@@ -4,5 +4,22 @@
   "installCommand": "echo 'Dependencies are installed by the Flutter build script'",
   "buildCommand": "bash scripts/vercel-build.sh",
   "outputDirectory": "build/web",
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "routes": [
+    {
+      "handle": "filesystem"
+    },
+    {
+      "src": "/admin/?",
+      "dest": "/admin/index.html"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/index.html"
+    }
+  ],
+  "functions": {
+    "api/catalog.py": {
+      "includeFiles": "{catalog_service/**,assets/data/catalog_seed.json}"
+    }
+  }
 }
