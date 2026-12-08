@@ -1,0 +1,11 @@
+{
+  "framework": null,
+  "installCommand": "echo 'No dependencies'",
+  "buildCommand": "echo 'NextChapter alumni confirmation'",
+  "outputDirectory": "public",
+  "rewrites": [
+    { "source": "/workspace", "destination": "/index.html" },
+    { "source": "/workspace/index.html", "destination": "/index.html" },
+    { "source": "/standalone.html", "destination": "/index.html" }
+  ]
+}
