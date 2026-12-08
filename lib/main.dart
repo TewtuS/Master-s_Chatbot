@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'program_catalog.dart';
+import 'catalog_guidance.dart';
+import 'alumni_email.dart';
 
 void main() => runApp(const MastersGuide());
 
@@ -351,7 +353,8 @@ class _ExplorerState extends State<Explorer> {
 
 class ChatPanel extends StatefulWidget {
   final School school;
-  const ChatPanel({super.key, required this.school});
+  final ProgramRepository? repository;
+  const ChatPanel({super.key, required this.school, this.repository});
   @override
   State<ChatPanel> createState() => _ChatPanelState();
 }
@@ -359,56 +362,89 @@ class ChatPanel extends StatefulWidget {
 class _ChatPanelState extends State<ChatPanel> {
   final input = TextEditingController();
   final scroll = ScrollController();
-  final List<({String text, bool user})> messages = [];
-  bool alumni = false, prepared = false;
+  final List<({String text, bool user, SimulatedAlumniEmail? email})> messages =
+      [];
+  late final ProgramRepository repository;
+  ProgramCatalog? catalog;
+  String? selectedProgram;
+  bool loading = true, failed = false;
+  int emailSequence = 0;
+
   @override
   void initState() {
     super.initState();
+    repository = widget.repository ?? ProgramRepository();
     messages.add((
       text:
-          'Hi! I’m your study guide. Let’s explore ${widget.school.name}. What would you like to know?',
-      user: false
+          'Hi! Let’s explore ${widget.school.name}. I’ll search the selected program’s catalog first. If information is missing, this demo simulates an alumni email.',
+      user: false,
+      email: null
     ));
+    loadCatalog();
+  }
+
+  Future<void> loadCatalog() async {
+    setState(() {
+      loading = true;
+      failed = false;
+    });
+    try {
+      final data = await repository.load(widget.school.id);
+      if (!mounted) return;
+      setState(() {
+        catalog = data;
+        selectedProgram =
+            data.programs.isEmpty ? null : data.programs.first['id'] as String;
+        loading = false;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        loading = false;
+        failed = true;
+      });
+    }
   }
 
   @override
   void dispose() {
     input.dispose();
     scroll.dispose();
+    if (widget.repository == null) repository.close();
     super.dispose();
   }
 
   void send([String? suggestion]) {
     final question = (suggestion ?? input.text).trim();
-    if (question.isEmpty) return;
-    final q = question.toLowerCase();
-    String answer;
-    bool fallback = false;
-    if (q.contains('field') ||
-        q.contains('program') ||
-        q.contains('study options')) {
-      answer =
-          'The sample profile highlights ${widget.school.subjects.join(', ')}. These are broad fields, not a verified program list. Check the university’s official course directory before applying.\n\nSource: demo school profile';
-    } else if (q.contains('where') || q.contains('located')) {
-      answer =
-          '${widget.school.name} is in ${widget.school.city}, ${widget.school.country}.\n\nSource: demo school profile';
-    } else if (q.contains('application') || q.contains('apply')) {
-      answer =
-          'A useful starting checklist is your bachelor’s transcript, a statement of purpose, references, and any required language test. Exact requirements vary by program. This demo does not hold verified admissions requirements.\n\nSource: general demo guidance';
-    } else {
-      answer =
-          'I don’t have a verified answer to that in the demo knowledge base. You can prepare this question for an alumnus to get a personal perspective. For official requirements, confirm directly with the university.';
-      fallback = true;
+    if (question.isEmpty || loading || failed || catalog == null) return;
+    final reply = lookupProgramQuestion(question, catalog!, selectedProgram);
+    SimulatedAlumniEmail? email;
+    if (reply.missingInformation) {
+      final programs =
+          catalog!.programs.where((p) => p['id'] == selectedProgram);
+      final programName = programs.isEmpty
+          ? 'General master’s enquiries'
+          : '${programs.first['name']} (${programs.first['degree']})';
+      email = SimulatedAlumniEmail.forQuestion(
+          sequence: ++emailSequence,
+          schoolId: widget.school.id,
+          schoolName: widget.school.name,
+          programName: programName,
+          question: question);
     }
     setState(() {
-      messages.add((text: question, user: true));
-      messages.add((text: answer, user: false));
-      alumni = fallback;
-      prepared = false;
+      messages.add((text: question, user: true, email: null));
+      messages.add((
+        text: email == null
+            ? reply.text
+            : '${reply.text}\n\nI’ve simulated sending your question to a demo alumnus. You can inspect the email below.',
+        user: false,
+        email: email
+      ));
       input.clear();
     });
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (scroll.hasClients) {
+      if (mounted && scroll.hasClients) {
         scroll.animateTo(scroll.position.maxScrollExtent,
             duration: const Duration(milliseconds: 250), curve: Curves.easeOut);
       }
@@ -417,98 +453,147 @@ class _ChatPanelState extends State<ChatPanel> {
 
   @override
   Widget build(BuildContext context) => Container(
-      decoration: const BoxDecoration(
-          color: Colors.white,
-          border: Border(left: BorderSide(color: Color(0xFFE2E5DE)))),
-      child: Column(children: [
-        const Padding(
-            padding: EdgeInsets.all(24),
-            child: Row(children: [
-              CircleAvatar(
-                  backgroundColor: Color(0xFFE1EDE5),
-                  child: Icon(Icons.auto_awesome, color: green)),
-              SizedBox(width: 12),
-              Expanded(
-                  child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                    Text('Your study guide',
-                        style: TextStyle(
-                            fontSize: 18, fontWeight: FontWeight.bold)),
-                    Text('Sample knowledge · Alumni guidance',
-                        style: TextStyle(fontSize: 11, color: Colors.black54))
-                  ]))
-            ])),
-        const Divider(height: 1),
-        Expanded(
-            child: ListView(
-                controller: scroll,
-                padding: const EdgeInsets.all(20),
-                children: messages
-                    .map((m) => Align(
-                        alignment: m.user
-                            ? Alignment.centerRight
-                            : Alignment.centerLeft,
-                        child: Container(
-                            margin: const EdgeInsets.only(bottom: 16),
-                            padding: const EdgeInsets.all(17),
-                            decoration: BoxDecoration(
-                                color: m.user ? green : cream,
-                                borderRadius: BorderRadius.circular(16)),
-                            child: Text(m.text,
-                                style: TextStyle(
-                                    color: m.user ? Colors.white : ink,
-                                    height: 1.55,
-                                    fontSize: 14)))))
-                    .toList())),
-        if (messages.length == 1)
-          Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 18),
-              child: Wrap(
-                  spacing: 6,
-                  children: [
-                    'Study options',
-                    'Application checklist',
-                    'Student life'
-                  ]
-                      .map((q) => ActionChip(
-                          label: Text(q, style: const TextStyle(fontSize: 11)),
-                          onPressed: () => send(q)))
-                      .toList())),
-        if (alumni)
-          Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-              child: Column(children: [
-                OutlinedButton.icon(
-                    onPressed:
-                        prepared ? null : () => setState(() => prepared = true),
-                    icon: Icon(prepared ? Icons.check : Icons.mail_outline),
-                    label: Text(prepared
-                        ? 'Question prepared'
-                        : 'Prepare alumni question')),
-                if (prepared)
-                  const Text(
-                      'Demo only: your question is ready for review. No email was sent or saved.',
-                      style: TextStyle(fontSize: 12, color: Colors.black54))
+        decoration: const BoxDecoration(
+            color: Colors.white,
+            border: Border(left: BorderSide(color: Color(0xFFE2E5DE)))),
+        child: Column(children: [
+          const Padding(
+              padding: EdgeInsets.all(20),
+              child: Row(children: [
+                CircleAvatar(
+                    backgroundColor: Color(0xFFE1EDE5),
+                    child: Icon(Icons.auto_awesome, color: green)),
+                SizedBox(width: 12),
+                Expanded(
+                    child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                      Text('Your study guide',
+                          style: TextStyle(
+                              fontSize: 18, fontWeight: FontWeight.bold)),
+                      Text('Catalog lookup · Alumni email simulation',
+                          style:
+                              TextStyle(fontSize: 11, color: Colors.black54)),
+                    ])),
               ])),
-        Padding(
-            padding: const EdgeInsets.fromLTRB(18, 16, 18, 10),
-            child: TextField(
-                controller: input,
-                onSubmitted: (_) => send(),
-                decoration: InputDecoration(
-                    hintText: 'Ask about this university…',
-                    filled: true,
-                    fillColor: cream,
-                    border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(14),
-                        borderSide: BorderSide.none),
-                    suffixIcon: IconButton(
-                        onPressed: send,
-                        icon: const Icon(Icons.arrow_upward, color: green))))),
-        const Padding(
-            padding: EdgeInsets.only(bottom: 16),
-            child: Text('Demo replies · No AI service or email connected',
-                style: TextStyle(fontSize: 10, color: Colors.black45))),
-      ]));
+          if (loading) const LinearProgressIndicator(),
+          if (failed)
+            Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 18),
+                child: Column(children: [
+                  const Text(
+                      'The catalog could not be loaded. Retry before sending a question.',
+                      style: TextStyle(fontSize: 12)),
+                  TextButton(
+                      onPressed: loadCatalog,
+                      child: const Text('Retry catalog')),
+                ])),
+          if (catalog != null && !loading && !failed)
+            Padding(
+                padding: const EdgeInsets.fromLTRB(18, 0, 18, 14),
+                child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      if (catalog!.programs.isNotEmpty)
+                        DropdownButtonFormField<String>(
+                            value: selectedProgram,
+                            isExpanded: true,
+                            decoration: const InputDecoration(
+                                labelText: 'Program',
+                                border: OutlineInputBorder(),
+                                isDense: true),
+                            items: catalog!.programs
+                                .map((p) => DropdownMenuItem<String>(
+                                    value: p['id'] as String,
+                                    child: Text('${p['name']} (${p['degree']})',
+                                        overflow: TextOverflow.ellipsis,
+                                        style: const TextStyle(fontSize: 12))))
+                                .toList(),
+                            onChanged: (value) =>
+                                setState(() => selectedProgram = value)),
+                      const SizedBox(height: 8),
+                      Text(
+                          catalog!.isSnapshot
+                              ? 'Searching saved catalog snapshot'
+                              : 'Searching published program catalog',
+                          style: const TextStyle(
+                              fontSize: 10, color: Colors.black54)),
+                      if (catalog!.programs.isEmpty)
+                        const Text('No published programs for this school yet.',
+                            style: TextStyle(fontSize: 11)),
+                    ])),
+          const Divider(height: 1),
+          Expanded(
+              child: ListView(
+                  controller: scroll,
+                  padding: const EdgeInsets.all(18),
+                  children: messages
+                      .map((m) => Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                Align(
+                                    alignment: m.user
+                                        ? Alignment.centerRight
+                                        : Alignment.centerLeft,
+                                    child: Container(
+                                        margin:
+                                            const EdgeInsets.only(bottom: 14),
+                                        padding: const EdgeInsets.all(16),
+                                        decoration: BoxDecoration(
+                                            color: m.user ? green : cream,
+                                            borderRadius:
+                                                BorderRadius.circular(16)),
+                                        child: SelectableText(m.text,
+                                            style: TextStyle(
+                                                color:
+                                                    m.user ? Colors.white : ink,
+                                                height: 1.5,
+                                                fontSize: 13)))),
+                                if (m.email != null)
+                                  AlumniEmailCard(email: m.email!),
+                              ]))
+                      .toList())),
+          if (messages.length == 1 && !loading && !failed)
+            Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 18),
+                child: Wrap(
+                    spacing: 6,
+                    children: [
+                      'Study options',
+                      'Entry requirements',
+                      'Student life'
+                    ]
+                        .map((q) => ActionChip(
+                            label:
+                                Text(q, style: const TextStyle(fontSize: 11)),
+                            onPressed: () => send(q)))
+                        .toList())),
+          Padding(
+              padding: const EdgeInsets.fromLTRB(18, 14, 18, 8),
+              child: TextField(
+                  controller: input,
+                  enabled: !loading && !failed,
+                  maxLength: 2000,
+                  onSubmitted: (_) => send(),
+                  decoration: InputDecoration(
+                      hintText: 'Ask about this program…',
+                      counterText: '',
+                      filled: true,
+                      fillColor: cream,
+                      border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(14),
+                          borderSide: BorderSide.none),
+                      suffixIcon: IconButton(
+                          tooltip: 'Send question',
+                          onPressed: loading || failed ? null : send,
+                          icon:
+                              const Icon(Icons.arrow_upward, color: green))))),
+          const Padding(
+              padding: EdgeInsets.only(bottom: 12),
+              child: Text(
+                  'Demo lookup · Simulated email only · No AI model connected',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontSize: 10, color: Colors.black45))),
+        ]),
+      );
 }
